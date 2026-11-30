@@ -40,6 +40,8 @@ export interface section {
   notes?: string; 
 }
 
+const sections: {div: HTMLDivElement, time: number} [] = []; 
+
 
 let annotations: ListeningMap; 
 
@@ -61,6 +63,9 @@ export function createAnnotations(request: ListeningMap) {
     let parentDiv: HTMLDivElement = document.createElement("div");
     parentDiv.classList.add("section"); 
     sectionDiv.append(parentDiv)
+
+    //add the parent div to the sections array need it to style the active div
+    sections.push({div: parentDiv, time: curSection.endtime})
 
     //create the measure div, set its text, append it to the parent
     let measureDiv: HTMLDivElement = document.createElement("div"); 
@@ -155,3 +160,6 @@ export function getNotes() :  { note: string; lyrics: string,  time: number }[] 
   return notes; 
 }
 
+export function getSections() {
+  return sections; 
+}

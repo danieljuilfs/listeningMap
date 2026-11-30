@@ -447,8 +447,6 @@ function drawDivs() {
             key.keytext = keyDiv.textContent ?? "";
             if (selectedKey) {
                 selectedKey.keytext = key.keytext;
-                console.log("selectedKeyText: " + selectedKey.keytext);
-                console.log("keys:", JSON.stringify(keyArr, null, 2));
             }
         });
         //append the container to its parent
@@ -736,7 +734,6 @@ async function saveFcn() {
         keys: keyArr,
         listenerType: listenerType
     };
-    console.log("keys saving:", JSON.stringify(keyArr, null, 2));
     //if dbID is still undefined then we have yet to save once. 
     if (dbID === undefined) {
         const response = await fetch("http://localhost:3001/annotations/", {
@@ -751,7 +748,6 @@ async function saveFcn() {
         savedListener = structuredClone(listeningMap);
         dbID = data.id;
         const address = document.getElementById("address");
-        console.log("address: " + `${window.location.origin}/${dbID}`);
         address.value = `${window.location.origin}/${dbID}`;
     }
     else {

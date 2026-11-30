@@ -40,4 +40,8 @@ export declare function getNotes(): {
     lyrics: string;
     time: number;
 }[];
+export declare function getSections(): {
+    div: HTMLDivElement;
+    time: number;
+}[];
 //# sourceMappingURL=annotations.d.ts.map

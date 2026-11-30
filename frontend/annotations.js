@@ -1,4 +1,5 @@
 import { seekToTime } from "./musicService.js";
+const sections = [];
 let annotations;
 //holds the notes for the sections
 const notes = [];
@@ -13,6 +14,8 @@ export function createAnnotations(request) {
         let parentDiv = document.createElement("div");
         parentDiv.classList.add("section");
         sectionDiv.append(parentDiv);
+        //add the parent div to the sections array need it to style the active div
+        sections.push({ div: parentDiv, time: curSection.endtime });
         //create the measure div, set its text, append it to the parent
         let measureDiv = document.createElement("div");
         measureDiv.textContent = curSection.measure;
@@ -81,5 +84,8 @@ export function getAnnotations() {
 }
 export function getNotes() {
     return notes;
+}
+export function getSections() {
+    return sections;
 }
 //# sourceMappingURL=annotations.js.map

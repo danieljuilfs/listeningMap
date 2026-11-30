@@ -7,13 +7,6 @@ html, body {
 }
 
 
-#keyBar {
-    position: relative; 
-    background-color: #EDEDED; 
-    height: 1.25rem; 
-    margin: .1vh 1vw 0 calc(1.5vw + 36px); 
-}
-
 .key {
     position: absolute;
 }
@@ -57,6 +50,10 @@ html, body {
 
 #album:hover {
     color: #0000EE; 
+}
+
+#activeSection {
+    background-color: #B5CDED !important; 
 }
 
 #bottom {
@@ -109,7 +106,12 @@ html, body {
     box-sizing: border-box; 
 }
 
-
+#keyBar {
+    position: relative; 
+    background-color: #EDEDED; 
+    height: 1.25rem; 
+    margin: .1vh 1vw 0 calc(1.5vw + 36px); 
+}
 
 #notes {
     white-space: pre-wrap;

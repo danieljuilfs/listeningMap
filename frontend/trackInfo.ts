@@ -1,15 +1,20 @@
 import type { ListeningMap } from "./annotations.js";
-import { getAnnotations, getNotes} from "./annotations.js"; 
+import { getAnnotations, getNotes, getSections} from "./annotations.js"; 
 import { formatTime } from "./utils.js"; 
-import { getCurrentTime, getDuration, getQueue } from "./musicService.js"; 
+import { getCurrentTime, getDuration} from "./musicService.js"; 
 import { updateBar } from "./slider.js"
 
 let counter: number = 0; 
+let sectionCounter = 0; 
 
 //get the notes
-let notes:  { note: string; lyrics: string; time: number }[] ; 
+let notes: { note: string; lyrics: string; time: number }[] ; 
 
 let nextTime: number; 
+
+const sections = getSections(); 
+
+let activeSection: HTMLDivElement | undefined; 
 
 //updates the track name, duration time, composer. 
 export function updateTrack(): void {
@@ -19,14 +24,15 @@ export function updateTrack(): void {
   notes = getNotes(); 
 
   nextTime = notes[counter+1]?.time!;
-  console.log("nextTime start: " + nextTime); 
+
+  activeSection = sections[0]?.div; 
+  if (activeSection) activeSection.id= "activeSection"
+  
   //get the div element that stores the track information. 
   const trackname: HTMLLinkElement = document.getElementById("trackName") as HTMLLinkElement;
 
   //get the composer div so we can set the composer
   const header: HTMLHeadingElement= document.getElementById("composer") as HTMLHeadingElement; 
-
-  const album: HTMLLinkElement = document.getElementById("album") as HTMLLinkElement
  
   //set the track name
   trackname.textContent = annotations.title;  
@@ -54,49 +60,67 @@ export function updateProgress(): void {
   let time = document.getElementById("pbTime") as HTMLDivElement;
 
   const curTime = getCurrentTime(); 
-  
+
   //update its text. 
   time.textContent = formatTime(curTime); 
 
-  //calculate how far the bar should be moved
-  const percent: number = (curTime / getDuration()) * 100; 
+  const duration = getDuration()
 
-  //update the bar state
-  updateBar(percent)
+  //if we run this when duration is not initialized, get a bunch of css errors. 
+  if (duration > 0) {
+    //calculate how far the bar should be moved
+    const percent: number = (curTime / duration) * 100; 
 
+    //update the bar state
+    updateBar(percent)
+}
   const noteDiv: HTMLDivElement = document.getElementById("notes") as HTMLDivElement; 
+  //need to handle playbackstates where someone jumps backwards in the bar. 
 
  //the breakpoint has been passed, check 
- if (curTime > nextTime ) {
-
+ if (curTime > nextTime && counter < notes.length-1 ) {
     counter++; 
 
-    const nextNotes: number = notes[counter+1]?.time!
+    const nextNotes: number = notes[counter+1]?.time! 
     if (nextNotes) nextTime = nextNotes;
 
     //need to handle playback state updates where someone jumps ahead in the bar. 
-    while (curTime > nextTime) {
+    while (curTime > nextTime && counter < notes.length-1) {
       counter++; 
       nextTime = notes[counter]?.time!; 
     }
 
     noteDiv.textContent = notes[counter]?.note!;
  }
-  //need to handle playbackstates where someone jumps backwards in the bar. 
+
   else if (counter > 0 && curTime < notes[counter]?.time!) {
-    //decrement the counter and update the next note
-    counter--;
-    nextTime = notes[counter+1]?.time!;
 
     //if the curTime lower than the time on current notes, we need to decrement until its not
-    while (curTime < notes[counter]?.time!) {
-      
+    while (counter > 0 && curTime < notes[counter]?.time!) {
         counter--;
-        nextTime = notes[counter+1]?.time!;
     }
 
+    //update the next time after all the counter adjustments. has to be at the counter, because we stop when the last value is below the counter value. 
+    nextTime = notes[counter+1]?.time!;
     noteDiv.textContent = notes[counter]?.note!;
     }
 
-  
+  //if the section exists, and the time is higher than end time of the current section increment the counter. 
+  while (sections[sectionCounter] && curTime > sections[sectionCounter]!.time) {
+        sectionCounter++; 
+    }
+
+  while (sectionCounter > 0 && curTime < sections[sectionCounter - 1]!.time) {
+        sectionCounter--; 
+  }
+
+  //now that the counter is updated, update the active section
+  if (activeSection) {
+        activeSection.id = "";
+        activeSection = sections[sectionCounter]?.div
+        //because we're assigning this from a array that may be out of bounds, and we have to check it exists after re assigning it
+      if (activeSection) activeSection.id = "activeSection"
+  }
+
+      
   }

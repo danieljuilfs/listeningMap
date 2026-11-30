@@ -618,8 +618,6 @@ function drawDivs() {
           key.keytext = keyDiv.textContent ?? "";
           if (selectedKey) {
               selectedKey.keytext = key.keytext;
-              console.log("selectedKeyText: " + selectedKey.keytext);
-              console.log("keys:", JSON.stringify(keyArr, null, 2));
           } 
       });
 
@@ -992,7 +990,7 @@ async function saveFcn(): Promise<void> {
     keys: keyArr,
     listenerType: listenerType  
   }
-  console.log("keys saving:", JSON.stringify(keyArr, null, 2));
+
 
   //if dbID is still undefined then we have yet to save once. 
 
@@ -1012,7 +1010,6 @@ async function saveFcn(): Promise<void> {
     dbID = data.id; 
 
     const address: HTMLInputElement = document.getElementById("address") as HTMLInputElement
-    console.log("address: " + `${window.location.origin}/${dbID}`);
     address.value = `${window.location.origin}/${dbID}`;
   } 
   else {
