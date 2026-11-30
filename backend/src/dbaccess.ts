@@ -112,7 +112,7 @@ export async function create(listen: ListeningMap): Promise<number> {
             if (secTrans === "Add Translation") secTrans = ""; 
             
             await connection.query(
-                "INSERT INTO SECTIONS (sectionnumber, mapId,  measure, sectionname, starttime, endtime, notes) VALUES (?, ?, ?, ?, ?, ?, ?)",
+                "INSERT INTO SECTIONS (sectionnumber, mapId,  measure, sectionname, starttime, endtime, notes, translation) VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
                 [
                     
                     sectionObj.sectionnumber,
@@ -121,7 +121,8 @@ export async function create(listen: ListeningMap): Promise<number> {
                     sectionObj.sectionname,
                     sectionObj.starttime,
                     sectionObj.endtime,
-                    secNotes
+                    secNotes,
+                    sectionObj.translation
                 ]
             );
         }
@@ -212,7 +213,7 @@ export async function update(id: number, listen: ListeningMap): Promise<number> 
         // Insert sections
         for (const section of listen.sections) {
             await conn.query(
-                "INSERT INTO SECTIONS (sectionnumber, mapId,  measure, sectionName, startTime, endTime, notes) VALUES (?, ?, ?, ?, ?, ?, ?)",
+                "INSERT INTO SECTIONS (sectionnumber, mapId,  measure, sectionName, startTime, endTime, notes, translation) VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
                 [
                     section.sectionnumber,
                     id,
@@ -220,7 +221,8 @@ export async function update(id: number, listen: ListeningMap): Promise<number> 
                     section.sectionname,
                     section.starttime,
                     section.endtime,
-                    section.notes ?? null
+                    section.notes ?? null,
+                    section.translation ?? null
                 ]
             );
         }
@@ -228,7 +230,7 @@ export async function update(id: number, listen: ListeningMap): Promise<number> 
         // Insert comments
         for (const comment of listen.comments) {
             await conn.query(
-                `INSERT INTO COMMENTS (commentNumber, mapid, startTime, lyrics, translation, notes) VALUES (?, ?, ?, ?, ?, ?)`,
+                `INSERT INTO COMMENTS (commentNumber, mapid, startTime, lyrics, translation, notes) VALUES (?, ?, ?, ?, ?, ?, ?)`,
                 [
                     comment.commentnumber,
                     id,

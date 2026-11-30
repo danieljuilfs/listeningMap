@@ -37,7 +37,7 @@ export declare function createAnnotations(request: ListeningMap): void;
 export declare function getAnnotations(): ListeningMap;
 export declare function getNotes(): {
     note: string;
-    lyrics: string;
+    translation: string;
     time: number;
 }[];
 export declare function getSections(): {

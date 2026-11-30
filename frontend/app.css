@@ -1,3 +1,21 @@
+:root {
+    --measure-color: #727272;
+    --album-hover: #0000EE; 
+    --active-section: #B5CDED; 
+    --border-color: black; 
+    --timer-color: black; 
+    --keybar-bg:#EDEDED; 
+    --pb-color: #AEAEB2;
+    --pb-bg: rgba(217, 217, 217, 0.75);
+    --progress-bg: black;
+    --progress-border: black; 
+    --section-border: black;
+    --section-color: black; 
+    --rotate-warning: white; 
+    --sections-background: #cadbf7; 
+
+}
+
 html, body {
   height: 100%;
   margin: 0;
@@ -13,7 +31,7 @@ html, body {
 
 .measure {
     align-self: start;
-    color: #727272;
+    color: var(--measure-color);
     font-size: 1rem;
     justify-self: start;
     padding-left: .5vw; 
@@ -25,18 +43,18 @@ html, body {
     grid-template-rows: auto 1fr;
 }
 
-.sectionText {
-    place-self: center;
+#textDisplay {
+    justify-self: center; 
     text-align: center;
+    display: grid;
+    grid-template-columns: auto auto;
 }
 
-.seek-success {
-    animation: seekHighlight 300ms ease-out;
-}
-
-@keyframes seekHighlight {
-    0% { background-color: #4a90e2; }
-    100% { background-color: transparent; }
+.sectionText {
+  place-self: center;
+  text-align: center;
+  display: grid;
+  grid-template-columns: auto auto;
 }
 
 #album {
@@ -49,11 +67,11 @@ html, body {
 }
 
 #album:hover {
-    color: #0000EE; 
+    color:  var(--album-hover);
 }
 
 #activeSection {
-    background-color: #B5CDED !important; 
+    background-color: var(--active-section) !important;
 }
 
 #bottom {
@@ -64,7 +82,7 @@ html, body {
 
 #bottomButtons > div:hover {
     opacity: .8;
-    border: 1px solid black; 
+    border: 1px solid var(--border-color); 
 }
 
 #controls {
@@ -93,7 +111,7 @@ html, body {
 
 #duration,
 #pbtime { 
-    color: black;
+    color: var(--timer-color);
     font-weight: 400;
 }
 
@@ -108,12 +126,12 @@ html, body {
 
 #keyBar {
     position: relative; 
-    background-color: #EDEDED; 
+    background-color: var(--keybar-bg); 
     height: 1.25rem; 
     margin: .1vh 1vw 0 calc(1.5vw + 36px); 
 }
 
-#notes {
+#notes, #translation {
     white-space: pre-wrap;
     display: grid; 
     font-size: 2rem; 
@@ -139,8 +157,8 @@ html, body {
     height: 36px; 
     margin: 1.5vh 0 0 .5vw;
     padding: 0; 
-    color: #AEAEB2;
-    background-color: rgba(217, 217, 217, 0.75);
+    color: var(--pb-color);
+    background-color: var(--pb-background);
     border-radius: 50%; 
     -webkit-tap-highlight-color: transparent;
     outline: none;
@@ -156,11 +174,10 @@ html, body {
     position: absolute; 
     height: 100%; 
     width: 0vw; 
-    background: black; 
-    border-color: black; 
+    background: var(--progress-bg); 
+    border-color: var(--progress-border); 
     border-width: .1vh; 
 }
-
 
 #sections {
     display: grid;
@@ -177,10 +194,10 @@ html, body {
     width: 100%;
     height: 100%;  
     display: grid;
-    color: black; 
+    color: --section-color; 
     font-size: 1.5rem; 
-    border: 1px solid black;
-    background-color: #cadbf7;
+    border: 1px solid var(--section-border);
+    background-color: var(--sections-background); 
 }
 
 
@@ -216,7 +233,7 @@ html, body {
     justify-content: center;
     align-items: center;
     text-align: center;
-    background: white; 
+    background: var(--rotate-warning); 
     font-size: 1.5rem;
     padding: 2rem;
 }
@@ -247,7 +264,7 @@ html, body {
         font-size: 1.25rem; 
     }
 
-    #notes {
+    #notes, #translation {
         font-size: 1.5rem; 
         overflow-y: auto;
     }

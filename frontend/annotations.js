@@ -5,6 +5,7 @@ let annotations;
 const notes = [];
 export function createAnnotations(request) {
     annotations = request;
+    const mapType = annotations.listenerType;
     //holds the column titles for the sections
     const columns = [];
     //get the div element that stores the track information. 
@@ -43,7 +44,7 @@ export function createAnnotations(request) {
         //if the note isn't null, push it to the array, otherwise push an empty string. 
         notes.push({
             note: curSection.notes ?? "",
-            lyrics: curSection.lyrics ?? "",
+            translation: curSection.translation ?? "",
             time: curSection.starttime
         });
     }
@@ -52,10 +53,10 @@ export function createAnnotations(request) {
     const comments = request.comments;
     //iterate over the comments add each to the notes array
     comments.forEach((com) => {
-        if (com.notes || com.lyrics) {
+        if (com.notes || com.translation) {
             notes.push({
                 note: com.notes ?? "",
-                lyrics: com.lyrics ?? "",
+                translation: com.translation ?? "",
                 time: com.starttime
             });
         }
@@ -67,6 +68,13 @@ export function createAnnotations(request) {
     //set the starting text for note div. 
     const noteDiv = document.getElementById("notes");
     noteDiv.textContent = notes[0]?.note;
+    if (mapType === "vocal") {
+        const translationDiv = document.createElement("div");
+        translationDiv.id = "translation";
+        const targetDiv = document.getElementById("textDisplay");
+        translationDiv.textContent = notes[0]?.translation;
+        targetDiv.append(translationDiv);
+    }
     //get the key bar
     const keyBar = document.getElementById("keyBar");
     //iterate over the keys, getting each and putting them in a div. 

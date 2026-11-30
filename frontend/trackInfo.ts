@@ -8,7 +8,7 @@ let counter: number = 0;
 let sectionCounter = 0; 
 
 //get the notes
-let notes: { note: string; lyrics: string; time: number }[] ; 
+let notes: { note: string; translation: string; time: number }[] ; 
 
 let nextTime: number; 
 
@@ -16,10 +16,12 @@ const sections = getSections();
 
 let activeSection: HTMLDivElement | undefined; 
 
+let annotations: ListeningMap; 
+
 //updates the track name, duration time, composer. 
 export function updateTrack(): void {
 
-  const annotations: ListeningMap = getAnnotations(); 
+  annotations = getAnnotations(); 
 
   notes = getNotes(); 
 
@@ -27,7 +29,7 @@ export function updateTrack(): void {
 
   activeSection = sections[0]?.div; 
   if (activeSection) activeSection.id= "activeSection"
-  
+
   //get the div element that stores the track information. 
   const trackname: HTMLLinkElement = document.getElementById("trackName") as HTMLLinkElement;
 
@@ -77,6 +79,7 @@ export function updateProgress(): void {
   const noteDiv: HTMLDivElement = document.getElementById("notes") as HTMLDivElement; 
   //need to handle playbackstates where someone jumps backwards in the bar. 
 
+
  //the breakpoint has been passed, check 
  if (curTime > nextTime && counter < notes.length-1 ) {
     counter++; 
@@ -91,6 +94,11 @@ export function updateProgress(): void {
     }
 
     noteDiv.textContent = notes[counter]?.note!;
+
+    if (annotations.listenerType === "vocal") {
+      const translationDiv: HTMLDivElement = document.getElementById("translation") as HTMLDivElement;
+      translationDiv.textContent = notes[counter]?.translation!;
+    }
  }
 
   else if (counter > 0 && curTime < notes[counter]?.time!) {
@@ -103,6 +111,11 @@ export function updateProgress(): void {
     //update the next time after all the counter adjustments. has to be at the counter, because we stop when the last value is below the counter value. 
     nextTime = notes[counter+1]?.time!;
     noteDiv.textContent = notes[counter]?.note!;
+
+      if (annotations.listenerType === "vocal") {
+        const translationDiv: HTMLDivElement = document.getElementById("translation") as HTMLDivElement;
+        translationDiv.textContent = notes[counter]?.translation!;
+      }
     }
 
   //if the section exists, and the time is higher than end time of the current section increment the counter. 

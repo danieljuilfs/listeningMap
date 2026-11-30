@@ -27,6 +27,7 @@ CREATE TABLE sections (
     starttime decimal(8,2) NOT NULL,
     endtime decimal(8,2) NOT NULL,
     notes VARCHAR(2000), 
+    translation VARCHAR(2000),
     FOREIGN KEY (mapID) REFERENCES listeningMaps(pk)
 );
 

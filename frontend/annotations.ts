@@ -46,11 +46,13 @@ const sections: {div: HTMLDivElement, time: number} [] = [];
 let annotations: ListeningMap; 
 
 //holds the notes for the sections
-const notes: { note: string; lyrics: string;  time: number }[] = [];
+const notes: { note: string; translation: string;  time: number }[] = [];
 
 export function createAnnotations(request: ListeningMap) {
 
   annotations = request; 
+
+  const mapType = annotations.listenerType; 
 
   //holds the column titles for the sections
   const columns: string[] = []; 
@@ -101,7 +103,7 @@ export function createAnnotations(request: ListeningMap) {
     //if the note isn't null, push it to the array, otherwise push an empty string. 
     notes.push({
         note: curSection.notes ?? "",
-        lyrics: curSection.lyrics ?? "",
+        translation: curSection.translation ?? "",
         time: curSection.starttime
     });
   }
@@ -113,10 +115,10 @@ export function createAnnotations(request: ListeningMap) {
 
   //iterate over the comments add each to the notes array
   comments.forEach((com: comment) => {
-    if (com.notes || com.lyrics){
+    if (com.notes || com.translation){
       notes.push({
         note: com.notes ?? "", 
-        lyrics: com.lyrics ?? "", 
+        translation: com.translation ?? "", 
         time: com.starttime
       }); 
     }
@@ -133,6 +135,17 @@ export function createAnnotations(request: ListeningMap) {
 
   noteDiv.textContent = notes[0]?.note!;
 
+  if (mapType === "vocal") {
+    const translationDiv: HTMLDivElement = document.createElement("div")
+    translationDiv.id = "translation"
+
+    const targetDiv: HTMLDivElement | undefined = document.getElementById("textDisplay") as HTMLDivElement; 
+
+    translationDiv.textContent = notes[0]?.translation!;
+
+    targetDiv.append(translationDiv); 
+  }
+
   //get the key bar
   const keyBar: HTMLDivElement = document.getElementById("keyBar") as HTMLDivElement; 
 
@@ -148,15 +161,15 @@ export function createAnnotations(request: ListeningMap) {
       keyDiv.style.left = `${position}%`;
 
       keyBar.append(keyDiv);
-}
+  }
 
- }
+}
 
 export function getAnnotations(): ListeningMap {
   return annotations; 
 }
 
-export function getNotes() :  { note: string; lyrics: string,  time: number }[] {
+export function getNotes() :  { note: string; translation: string,  time: number }[] {
   return notes; 
 }
 

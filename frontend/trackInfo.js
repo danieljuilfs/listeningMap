@@ -9,9 +9,10 @@ let notes;
 let nextTime;
 const sections = getSections();
 let activeSection;
+let annotations;
 //updates the track name, duration time, composer. 
 export function updateTrack() {
-    const annotations = getAnnotations();
+    annotations = getAnnotations();
     notes = getNotes();
     nextTime = notes[counter + 1]?.time;
     activeSection = sections[0]?.div;
@@ -64,6 +65,10 @@ export function updateProgress() {
             nextTime = notes[counter]?.time;
         }
         noteDiv.textContent = notes[counter]?.note;
+        if (annotations.listenerType === "vocal") {
+            const translationDiv = document.getElementById("translation");
+            translationDiv.textContent = notes[counter]?.translation;
+        }
     }
     else if (counter > 0 && curTime < notes[counter]?.time) {
         //if the curTime lower than the time on current notes, we need to decrement until its not
@@ -73,6 +78,10 @@ export function updateProgress() {
         //update the next time after all the counter adjustments. has to be at the counter, because we stop when the last value is below the counter value. 
         nextTime = notes[counter + 1]?.time;
         noteDiv.textContent = notes[counter]?.note;
+        if (annotations.listenerType === "vocal") {
+            const translationDiv = document.getElementById("translation");
+            translationDiv.textContent = notes[counter]?.translation;
+        }
     }
     //if the section exists, and the time is higher than end time of the current section increment the counter. 
     while (sections[sectionCounter] && curTime > sections[sectionCounter].time) {
